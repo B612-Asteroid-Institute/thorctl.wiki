@@ -1,5 +1,3 @@
-# Runbook #
-
 This is a little list of useful administrative commands to do different tasks.
 
 ## Aborting jobs ##
