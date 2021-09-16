@@ -6,8 +6,8 @@ These commands rely on the following tools:
  - [gsutil](https://cloud.google.com/storage/docs/gsutil)
  - [gcloud](https://cloud.google.com/sdk/gcloud)
 
-## Monitoring a job's status
-### Checking how many tasks in a job are still incomplete
+## Monitor a job's status
+### Check how many tasks in a job are still incomplete
 
 ```
 JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
@@ -15,7 +15,7 @@ JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
 gsutil cat gs://thor_tasks_api/thor_jobs/v1/job-$JOB_ID/manifest.json | jq '.incomplete_tasks | length'
 ```
 
-### Checking how many tasks there are in a job, total
+### Check how many tasks there are in a job, total
 
 
 ```
@@ -24,18 +24,18 @@ JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
 gsutil cat gs://thor_tasks_api/thor_jobs/v1/job-$JOB_ID/manifest.json | jq '.task_ids | length'
 ```
 
-## Aborting jobs ##
+## Abort jobs ##
 
 There's no simple way to abort a specific job right now. The best you can do is "nuke it from orbit" - completely delete everything in the queue and kill all the workers. New workers will be spawned if a new job is added to the queue.
 
-### Deleting everything in the queue ### 
+### Delete everything in the queue ### 
 
 Use `rabbitmqctl` over SSH:
 ```
 ssh -J asgard.api.b612.ai rabbit.c.moeyens-thor-dev.internal 'sudo rabbitmqctl purge_queue production-tasks'
 ```
 
-### Deleting all the workers ###
+### Delete all the workers ###
 You will need the google cloud command-line SDK, `gcloud`. Then:
 ```
 for zone in 'us-west1-a' 'us-west1-b' 'us-west1-c'; do
