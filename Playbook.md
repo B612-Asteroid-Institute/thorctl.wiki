@@ -6,7 +6,8 @@ These commands rely on the following tools:
  - [gsutil](https://cloud.google.com/storage/docs/gsutil)
  - [gcloud](https://cloud.google.com/sdk/gcloud)
 
-## Checking how many tasks in a job are still incomplete
+## Monitoring a job's status
+### Checking how many tasks in a job are still incomplete
 
 ```
 JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
@@ -14,7 +15,7 @@ JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
 gsutil cat gs://thor_tasks_api/thor_jobs/v1/job-$JOB_ID/manifest.json | jq '.incomplete_tasks | length'
 ```
 
-## Checking how many tasks there are in a job, total
+### Checking how many tasks there are in a job, total
 
 
 ```
