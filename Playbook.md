@@ -43,3 +43,23 @@ for zone in 'us-west1-a' 'us-west1-b' 'us-west1-c'; do
 done 
 ```
 You will be prompted to confirm several times with this one ^.
+
+## Debugging
+
+### Enter the container for a running worker
+
+This has two steps: first, SSH onto the worker. Second, docker exec into the container.
+```
+WORKER_NAME=something_you_define  # eg 'production-tasks-worker-fgousa'
+gcloud compute ssh $WORKER_NAME
+docker exec -it thor-worker /bin/bash
+```
+
+### View the logs of an old worker which is gone
+
+``` 
+WORKER_NAME=something_you_define   # eg 'production-tasks-worker-fgousa'
+gcloud logging read \
+    --format="table(timestamp,jsonPayload.message)" \
+    "resource.type=gce_instance AND jsonPayload.instance.name=$WORKER_NAME"
+```
