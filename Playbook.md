@@ -1,5 +1,28 @@
 This is a little list of useful administrative commands to do different tasks.
 
+## Commonly-used tools in the runbook
+These commands rely on the following tools:
+ - [jq](https://stedolan.github.io/jq/)
+ - [gsutil](https://cloud.google.com/storage/docs/gsutil)
+ - [gcloud](https://cloud.google.com/sdk/gcloud)
+
+## Checking how many tasks in a job are still incomplete
+
+```
+JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
+
+gsutil cat gs://thor_tasks_api/thor_jobs/v1/job-$JOB_ID/manifest.json | jq '.incomplete_tasks | length'
+```
+
+## Checking how many tasks there are in a job, total
+
+
+```
+JOB_ID=some-job-id  # eg '28ea302e-08fe-4cba-ac24-b3755a4d6bf8'
+
+gsutil cat gs://thor_tasks_api/thor_jobs/v1/job-$JOB_ID/manifest.json | jq '.task_ids | length'
+```
+
 ## Aborting jobs ##
 
 There's no simple way to abort a specific job right now. The best you can do is "nuke it from orbit" - completely delete everything in the queue and kill all the workers. New workers will be spawned if a new job is added to the queue.
